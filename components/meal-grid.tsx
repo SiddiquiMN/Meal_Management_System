@@ -55,16 +55,12 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
 
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-      <table className="w-full min-w-[720px] text-sm">
+      <table className="w-full min-w-[900px] text-sm">
         <thead className="bg-slate-50 text-left text-slate-600">
           <tr>
             <th className="p-3 font-medium">Day</th>
-            {mealTypes.map((m) => (
-              <th key={m.id} className="p-3 font-medium">
-                {m.name}
-                <div className="text-xs font-normal text-slate-500">{taka(m.price)}</div>
-              </th>
-            ))}
+            {mealTypes.map((m) => <th key={`menu-head-${m.id}`} className="p-3 font-medium">{m.name} Menu</th>)}
+            {mealTypes.map((m) => <th key={`action-head-${m.id}`} className="p-3 font-medium">{m.name} On/Off</th>)}
             <th className="p-3 text-right font-medium">Day total</th>
           </tr>
         </thead>
@@ -77,36 +73,22 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
                 <td className="p-3">
                   <div className="font-medium">{day.name}</div>
                   <div className="text-xs font-medium text-orange-600">{formatDayDate(day.date)}</div>
-                  {editable && (
-                    <div className="mt-2 flex gap-1 print:hidden">
-                      <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => setDay(day.date, true)}
-                        className="rounded border px-2 py-0.5 text-xs hover:bg-slate-100 disabled:opacity-50"
-                      >
-                        All on
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => setDay(day.date, false)}
-                        className="rounded border px-2 py-0.5 text-xs hover:bg-slate-100 disabled:opacity-50"
-                      >
-                        All off
-                      </button>
-                    </div>
-                  )}
                 </td>
                 {mealTypes.map((m) => {
-                  const on = current.has(keyOf(day.date, m.id));
                   const menuCell = menu[`${day.index}:${m.id}`];
                   return (
-                    <td key={m.id} className="p-3">
+                    <td key={`menu-${m.id}`} className="p-3">
                       <div className="mb-2 min-h-8 text-xs text-slate-600">
                         <div>{menuCell?.text || "—"}</div>
                         <div className="mt-0.5 font-semibold text-orange-600">৳{menuCell?.price ?? m.price}</div>
                       </div>
+                    </td>
+                  );
+                })}
+                {mealTypes.map((m) => {
+                  const on = current.has(keyOf(day.date, m.id));
+                  return (
+                    <td key={`action-${m.id}`} className="p-3">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
@@ -129,6 +111,16 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
                           {on ? "ON" : "OFF"}
                         </span>
                       </div>
+                      {editable && (
+                        <div className="mt-2 flex gap-1 print:hidden">
+                          <button type="button" disabled={isPending} onClick={() => setDay(day.date, true)} className="rounded border border-emerald-200 px-2 py-0.5 text-xs text-emerald-700 hover:bg-emerald-50 disabled:opacity-50">
+                            All on
+                          </button>
+                          <button type="button" disabled={isPending} onClick={() => setDay(day.date, false)} className="rounded border border-rose-200 px-2 py-0.5 text-xs text-rose-700 hover:bg-rose-50 disabled:opacity-50">
+                            All off
+                          </button>
+                        </div>
+                      )}
                     </td>
                   );
                 })}
