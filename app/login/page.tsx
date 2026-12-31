@@ -26,7 +26,7 @@ export default async function LoginPage({
       <div className="rounded-3xl border border-orange-100 bg-white p-7 shadow-xl shadow-orange-100/50">
         <div className="mb-7 flex items-center gap-3 md:hidden">
           <span className="food-gradient flex h-11 w-11 items-center justify-center rounded-2xl text-xl">🍱</span>
-          <span className="text-xl font-bold">Meal<span className="text-orange-600">Mate</span></span>
+          <span className="text-xl font-bold">Endow<span className="text-teal-600">Meal</span></span>
         </div>
         <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-orange-600">Welcome back</p>
         <h1 className="text-3xl font-black accent-heading">Sign in</h1>
@@ -38,7 +38,7 @@ export default async function LoginPage({
           <Field label="Email or employee code" name="identifier" required autoComplete="username" />
           <Field label="Password" name="password" type="password" required autoComplete="current-password" />
           <button className={`${primaryButton} food-gradient w-full rounded-xl py-3 text-base shadow-lg shadow-orange-200 hover:-translate-y-0.5`}>
-            Sign in to MealMate →
+            Sign in to EndowMeal →
           </button>
         </form>
       </div>

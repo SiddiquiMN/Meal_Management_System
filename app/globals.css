@@ -42,6 +42,18 @@ select {
   background: linear-gradient(135deg, #fff7ed 0%, #fff1f2 52%, #f5f3ff 100%);
 }
 
+.endow-logo {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #0f9f8a, #2563eb 58%, #f97316);
+  font-size: 1.25rem;
+  box-shadow: 0 8px 18px rgba(15, 159, 138, 0.22);
+}
+
 .accent-heading {
   background: linear-gradient(90deg, #c2410c, #7c3aed);
   -webkit-background-clip: text;
