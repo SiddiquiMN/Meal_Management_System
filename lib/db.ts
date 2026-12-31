@@ -92,6 +92,13 @@ function seed(db: Database.Database) {
 
 const g = globalThis as unknown as { __mealDb?: Database.Database };
 
+export function ensureMenuPriceColumn(db: Database.Database) {
+  const menuColumns = db.prepare("PRAGMA table_info(menu_items)").all() as { name: string }[];
+  if (!menuColumns.some((column) => column.name === "price")) {
+    db.exec("ALTER TABLE menu_items ADD COLUMN price INTEGER");
+  }
+}
+
 export function getDb(): Database.Database {
   if (!g.__mealDb) {
     const file = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "meal.db");
@@ -100,12 +107,12 @@ export function getDb(): Database.Database {
     db.pragma("journal_mode = WAL");
     db.pragma("foreign_keys = ON");
     db.exec(SCHEMA);
-    const menuColumns = db.prepare("PRAGMA table_info(menu_items)").all() as { name: string }[];
-    if (!menuColumns.some((column) => column.name === "price")) {
-      db.exec("ALTER TABLE menu_items ADD COLUMN price INTEGER");
-    }
+    ensureMenuPriceColumn(db);
     seed(db);
     g.__mealDb = db;
+  } else {
+    // Hot reload can keep the old SQLite connection alive after a schema update.
+    ensureMenuPriceColumn(g.__mealDb);
   }
   return g.__mealDb;
 }

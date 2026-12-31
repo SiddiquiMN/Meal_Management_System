@@ -1,4 +1,4 @@
-import { getDb } from "./db";
+import { ensureMenuPriceColumn, getDb } from "./db";
 import { defaultLunchForDay } from "./menu";
 
 export type MealType = {
@@ -64,7 +64,9 @@ export function getWeek(weekStart: string): WeekRow | undefined {
 export type MenuCell = { text: string; price: number };
 
 export function getMenu(weekStart: string): Record<string, MenuCell> {
-  const rows = getDb()
+  const db = getDb();
+  ensureMenuPriceColumn(db);
+  const rows = db
     .prepare(
       `SELECT mi.day_index, mi.meal_type_id, mi.menu, mi.price, mt.name AS meal_name, mt.price AS base_price
        FROM menu_items mi JOIN meal_types mt ON mt.id = mi.meal_type_id
