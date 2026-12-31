@@ -70,6 +70,11 @@ export function formatDate(ymd: string): string {
   });
 }
 
+export function formatDayDate(ymd: string): string {
+  const [year, month, day] = ymd.split("-");
+  return `${day}/${month}/${year}`;
+}
+
 export function formatDeadline(stamp: string): string {
   const [date, time] = stamp.split(" ");
   return `${formatDate(date)}, ${time}`;

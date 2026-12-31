@@ -12,7 +12,7 @@ export default async function MonthlyReportPage({
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : currentMonth();
   const { from, to } = monthRange(month);
-  const mealTypes = getMealTypes(false);
+  const mealTypes = getMealTypes(true);
   const orders = getOrdersInRange(from, to);
 
   type Row = {

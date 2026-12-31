@@ -2,7 +2,7 @@
 
 import { useMemo, useOptimistic, useTransition } from "react";
 import { setDayMealsAction, toggleMealAction } from "@/app/actions/meals";
-import { formatDate, taka } from "@/lib/time";
+import { formatDayDate, taka } from "@/lib/time";
 
 type Day = { index: number; name: string; date: string };
 type MealType = { id: number; name: string; price: number };
@@ -75,7 +75,7 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
               <tr key={day.date} className="border-t border-slate-100 align-top">
                 <td className="p-3">
                   <div className="font-medium">{day.name}</div>
-                  <div className="text-xs text-slate-500">{formatDate(day.date)}</div>
+                  <div className="text-xs font-medium text-orange-600">{formatDayDate(day.date)}</div>
                   {editable && (
                     <div className="mt-2 flex gap-1 print:hidden">
                       <button

@@ -12,7 +12,7 @@ export default async function WeeklyReportPage({
   const sp = await searchParams;
   const ws = isYmd(sp.week) ? weekStartOf(sp.week) : upcomingWeekStart();
   const days = weekDays(ws);
-  const mealTypes = getMealTypes(false);
+  const mealTypes = getMealTypes(true);
   const orders = getOrdersInRange(ws, addDays(ws, 5));
   const total = orders.reduce((s, o) => s + o.price, 0);
 

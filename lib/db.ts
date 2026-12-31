@@ -58,6 +58,11 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   details    TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
 `;
 
 function seed(db: Database.Database) {
@@ -70,16 +75,18 @@ function seed(db: Database.Database) {
 
   const meals = db.prepare("SELECT COUNT(*) AS c FROM meal_types").get() as { c: number };
   if (meals.c === 0) {
-    const defaults: [string, number][] = [
-      ["Breakfast", 50],
-      ["Lunch", 120],
-      ["Evening Snacks", 30],
-      ["Dinner", 100],
-      ["Night Snacks", 40],
-      ["Tea", 20],
-    ];
+    const defaults: [string, number][] = [["Lunch", 120]];
     const insert = db.prepare("INSERT INTO meal_types (name, price, sort_order) VALUES (?, ?, ?)");
     defaults.forEach(([name, price], i) => insert.run(name, price, i + 1));
+  }
+
+  // One-time migration from the earlier six-meal prototype to lunch-only.
+  const migration = db.prepare("SELECT value FROM app_meta WHERE key = 'single_lunch_v1'").get() as
+    | { value: string }
+    | undefined;
+  if (!migration) {
+    db.prepare("UPDATE meal_types SET active = CASE WHEN lower(name) = 'lunch' THEN 1 ELSE 0 END").run();
+    db.prepare("INSERT INTO app_meta (key, value) VALUES ('single_lunch_v1', 'done')").run();
   }
 }
 
