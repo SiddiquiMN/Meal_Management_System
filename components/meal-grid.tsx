@@ -6,11 +6,12 @@ import { formatDayDate, taka } from "@/lib/time";
 
 type Day = { index: number; name: string; date: string };
 type MealType = { id: number; name: string; price: number };
+type MenuCell = { text: string; price: number };
 
 type Props = {
   days: Day[];
   mealTypes: MealType[];
-  menu: Record<string, string>;
+  menu: Record<string, MenuCell>;
   selected: string[];
   editable: boolean;
   targetUserId?: number;
@@ -70,7 +71,7 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
         <tbody>
           {days.map((day) => {
             const onMeals = mealTypes.filter((m) => current.has(keyOf(day.date, m.id)));
-            const dayAmount = onMeals.reduce((s, m) => s + m.price, 0);
+            const dayAmount = onMeals.reduce((s, m) => s + (menu[`${day.index}:${m.id}`]?.price ?? m.price), 0);
             return (
               <tr key={day.date} className="border-t border-slate-100 align-top">
                 <td className="p-3">
@@ -99,10 +100,13 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
                 </td>
                 {mealTypes.map((m) => {
                   const on = current.has(keyOf(day.date, m.id));
-                  const menuText = menu[`${day.index}:${m.id}`];
+                  const menuCell = menu[`${day.index}:${m.id}`];
                   return (
                     <td key={m.id} className="p-3">
-                      <div className="mb-2 min-h-8 text-xs text-slate-600">{menuText || "—"}</div>
+                      <div className="mb-2 min-h-8 text-xs text-slate-600">
+                        <div>{menuCell?.text || "—"}</div>
+                        <div className="mt-0.5 font-semibold text-orange-600">৳{menuCell?.price ?? m.price}</div>
+                      </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"

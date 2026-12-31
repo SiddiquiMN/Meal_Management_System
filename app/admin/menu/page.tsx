@@ -1,7 +1,7 @@
 import { copyMenuAction, saveMenuAction } from "@/app/actions/admin";
 import { Flash, PageHeader, PeriodNav, primaryButton, secondaryButton } from "@/components/ui";
 import { getMealTypes, getMenu } from "@/lib/queries";
-import { addDays, formatDate, isYmd, upcomingWeekStart, weekDays, weekStartOf } from "@/lib/time";
+import { addDays, formatDate, formatDayDate, isYmd, upcomingWeekStart, weekDays, weekStartOf } from "@/lib/time";
 
 export default async function AdminMenuPage({
   searchParams,
@@ -39,10 +39,10 @@ export default async function AdminMenuPage({
           <table className="w-full min-w-[800px] text-sm">
             <thead className="bg-slate-50 text-left text-slate-600">
               <tr>
-                <th className="p-3 font-medium">Day</th>
+                  <th className="p-3 font-medium">Day</th>
                 {mealTypes.map((m) => (
                   <th key={m.id} className="p-3 font-medium">
-                    {m.name}
+                    {m.name} Menu
                   </th>
                 ))}
               </tr>
@@ -52,17 +52,28 @@ export default async function AdminMenuPage({
                 <tr key={day.date} className="border-t border-slate-100">
                   <td className="whitespace-nowrap p-3 font-medium">
                     {day.name}
-                    <div className="text-xs font-normal text-slate-500">{formatDate(day.date)}</div>
+                    <div className="text-xs font-normal text-orange-600">{formatDayDate(day.date)}</div>
                   </td>
                   {mealTypes.map((m) => (
                     <td key={m.id} className="p-2">
                       <input
                         name={`m_${day.index}_${m.id}`}
-                        defaultValue={menu[`${day.index}:${m.id}`] ?? ""}
+                        defaultValue={menu[`${day.index}:${m.id}`]?.text ?? ""}
                         placeholder="e.g. Rice, dal, chicken"
                         maxLength={300}
                         className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm focus:border-emerald-500 focus:outline-none"
                       />
+                      <label className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                        ৳
+                        <input
+                          name={`p_${day.index}_${m.id}`}
+                          type="number"
+                          min={0}
+                          step={1}
+                          defaultValue={menu[`${day.index}:${m.id}`]?.price ?? m.price}
+                          className="w-24 rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-700 focus:border-emerald-500 focus:outline-none"
+                        />
+                      </label>
                     </td>
                   ))}
                 </tr>

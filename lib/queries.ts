@@ -1,4 +1,5 @@
 import { getDb } from "./db";
+import { defaultLunchForDay } from "./menu";
 
 export type MealType = {
   id: number;
@@ -60,11 +61,36 @@ export function getWeek(weekStart: string): WeekRow | undefined {
 }
 
 // Keyed by `${dayIndex}:${mealTypeId}`
-export function getMenu(weekStart: string): Record<string, string> {
+export type MenuCell = { text: string; price: number };
+
+export function getMenu(weekStart: string): Record<string, MenuCell> {
   const rows = getDb()
-    .prepare("SELECT day_index, meal_type_id, menu FROM menu_items WHERE week_start = ?")
-    .all(weekStart) as { day_index: number; meal_type_id: number; menu: string }[];
-  return Object.fromEntries(rows.map((r) => [`${r.day_index}:${r.meal_type_id}`, r.menu]));
+    .prepare(
+      `SELECT mi.day_index, mi.meal_type_id, mi.menu, mi.price, mt.name AS meal_name, mt.price AS base_price
+       FROM menu_items mi JOIN meal_types mt ON mt.id = mi.meal_type_id
+       WHERE mi.week_start = ?`,
+    )
+    .all(weekStart) as {
+    day_index: number;
+    meal_type_id: number;
+    menu: string;
+    price: number | null;
+    meal_name: string;
+    base_price: number;
+  }[];
+  const result: Record<string, MenuCell> = {};
+  const activeMeals = getMealTypes(true);
+  for (const meal of activeMeals) {
+    for (let day = 0; day < 6; day++) {
+      const row = rows.find((r) => r.day_index === day && r.meal_type_id === meal.id);
+      const fallback = meal.name.toLowerCase() === "lunch" ? defaultLunchForDay(day) : { menu: "", price: meal.price };
+      result[`${day}:${meal.id}`] = {
+        text: row?.menu || fallback.menu,
+        price: row?.price ?? fallback.price ?? row?.base_price ?? meal.price,
+      };
+    }
+  }
+  return result;
 }
 
 export function getOrdersInRange(from: string, to: string, userId?: number): OrderRow[] {

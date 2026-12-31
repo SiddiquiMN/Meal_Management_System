@@ -100,6 +100,10 @@ export function getDb(): Database.Database {
     db.pragma("journal_mode = WAL");
     db.pragma("foreign_keys = ON");
     db.exec(SCHEMA);
+    const menuColumns = db.prepare("PRAGMA table_info(menu_items)").all() as { name: string }[];
+    if (!menuColumns.some((column) => column.name === "price")) {
+      db.exec("ALTER TABLE menu_items ADD COLUMN price INTEGER");
+    }
     seed(db);
     g.__mealDb = db;
   }

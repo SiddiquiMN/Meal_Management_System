@@ -6,6 +6,7 @@ import { logAudit } from "@/lib/audit";
 import { getDb } from "@/lib/db";
 import { getWeek } from "@/lib/queries";
 import { dayIndexOf, dhakaStamp, isOpenForEmployees, isYmd, weekStartOf } from "@/lib/time";
+import { defaultLunchForDay } from "@/lib/menu";
 
 type Result = { ok: true } | { ok: false; error: string };
 type Access = { ok: true; user: CurrentUser; userId: number; date: string } | { ok: false; error: string };
@@ -44,6 +45,10 @@ export async function toggleMealAction(date: string, mealTypeId: number, targetU
     .prepare("SELECT id, name, price, active FROM meal_types WHERE id = ?")
     .get(mealTypeId) as { id: number; name: string; price: number; active: number } | undefined;
   if (!meal) return { ok: false, error: "Meal not found" };
+  const menuRow = db
+    .prepare("SELECT price FROM menu_items WHERE week_start = ? AND day_index = ? AND meal_type_id = ?")
+    .get(weekStartOf(date), dayIndexOf(date, weekStartOf(date)), mealTypeId) as { price: number | null } | undefined;
+  const orderPrice = menuRow?.price ?? (meal.name.toLowerCase() === "lunch" ? defaultLunchForDay(dayIndexOf(date, weekStartOf(date))).price : meal.price);
 
   const existing = db
     .prepare("SELECT id FROM meal_orders WHERE user_id = ? AND order_date = ? AND meal_type_id = ?")
@@ -55,7 +60,7 @@ export async function toggleMealAction(date: string, mealTypeId: number, targetU
     if (!meal.active) return { ok: false, error: "This meal is not available" };
     db.prepare(
       "INSERT OR IGNORE INTO meal_orders (user_id, order_date, meal_type_id, price, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-    ).run(access.userId, date, mealTypeId, meal.price, access.user.id, dhakaStamp());
+    ).run(access.userId, date, mealTypeId, orderPrice, access.user.id, dhakaStamp());
   }
 
   if (access.userId !== access.user.id) {
@@ -77,15 +82,18 @@ export async function setDayMealsAction(date: string, on: boolean, targetUserId?
   const db = getDb();
   db.transaction(() => {
     if (on) {
-      const meals = db.prepare("SELECT id, price FROM meal_types WHERE active = 1").all() as {
+      const meals = db.prepare("SELECT id, name, price FROM meal_types WHERE active = 1").all() as {
         id: number;
+        name: string;
         price: number;
       }[];
       const insert = db.prepare(
         "INSERT OR IGNORE INTO meal_orders (user_id, order_date, meal_type_id, price, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?)",
       );
       for (const meal of meals) {
-        insert.run(access.userId, date, meal.id, meal.price, access.user.id, dhakaStamp());
+        const idx = dayIndexOf(date, weekStartOf(date));
+        const price = meal.name.toLowerCase() === "lunch" ? defaultLunchForDay(idx).price : meal.price;
+        insert.run(access.userId, date, meal.id, price, access.user.id, dhakaStamp());
       }
     } else {
       db.prepare("DELETE FROM meal_orders WHERE user_id = ? AND order_date = ?").run(access.userId, date);

@@ -52,15 +52,16 @@ export async function saveMenuAction(formData: FormData) {
 
   const db = getDb();
   const upsert = db.prepare(
-    `INSERT INTO menu_items (week_start, day_index, meal_type_id, menu) VALUES (?, ?, ?, ?)
-     ON CONFLICT(week_start, day_index, meal_type_id) DO UPDATE SET menu = excluded.menu`,
+    `INSERT INTO menu_items (week_start, day_index, meal_type_id, menu, price) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(week_start, day_index, meal_type_id) DO UPDATE SET menu = excluded.menu, price = excluded.price`,
   );
-  const mealTypes = getMealTypes(false);
+  const mealTypes = getMealTypes(true);
 
   db.transaction(() => {
     for (let day = 0; day < 6; day++) {
       for (const mt of mealTypes) {
-        upsert.run(ws, day, mt.id, str(formData, `m_${day}_${mt.id}`).slice(0, 300));
+        const price = Math.max(0, parseInt(str(formData, `p_${day}_${mt.id}`), 10) || 0);
+        upsert.run(ws, day, mt.id, str(formData, `m_${day}_${mt.id}`).slice(0, 300), price);
       }
     }
   })();
@@ -78,9 +79,9 @@ export async function copyMenuAction(formData: FormData) {
   const from = addDays(ws, -7);
   const result = getDb()
     .prepare(
-      `INSERT INTO menu_items (week_start, day_index, meal_type_id, menu)
-       SELECT ?, day_index, meal_type_id, menu FROM menu_items WHERE week_start = ?
-       ON CONFLICT(week_start, day_index, meal_type_id) DO UPDATE SET menu = excluded.menu`,
+      `INSERT INTO menu_items (week_start, day_index, meal_type_id, menu, price)
+       SELECT ?, day_index, meal_type_id, menu, price FROM menu_items WHERE week_start = ?
+       ON CONFLICT(week_start, day_index, meal_type_id) DO UPDATE SET menu = excluded.menu, price = excluded.price`,
     )
     .run(ws, from);
 
