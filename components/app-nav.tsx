@@ -10,19 +10,20 @@ export function AppNav({ user }: { user: CurrentUser }) {
   ];
 
   return (
-    <header className="border-b border-slate-200 bg-white print:hidden">
+    <header className="sticky top-0 z-20 border-b border-orange-100/80 bg-white/90 shadow-sm backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link href="/meals" className="font-semibold text-emerald-700">
-          Meal System
+        <Link href="/meals" className="flex items-center gap-2 font-semibold text-slate-900">
+          <span className="food-gradient flex h-9 w-9 items-center justify-center rounded-xl text-lg shadow-sm">🍱</span>
+          <span>Meal<span className="text-orange-600">Mate</span></span>
         </Link>
         <nav className="flex flex-wrap gap-4 text-sm">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-slate-700 hover:text-emerald-700">
+            <Link key={l.href} href={l.href} className="font-medium text-slate-600 hover:text-orange-600">
               {l.label}
             </Link>
           ))}
           {user.role === "HR" && (
-            <Link href="/admin" className="font-medium text-rose-600 hover:text-rose-700">
+            <Link href="/admin" className="font-semibold text-violet-600 hover:text-violet-700">
               HR Admin
             </Link>
           )}
@@ -33,7 +34,7 @@ export function AppNav({ user }: { user: CurrentUser }) {
             {user.role === "HR" && " (HR)"}
           </span>
           <form action={logoutAction}>
-            <button className="rounded-md border border-slate-300 px-3 py-1 hover:bg-slate-100">Logout</button>
+            <button className="rounded-lg border border-orange-200 px-3 py-1.5 font-medium text-orange-700 hover:bg-orange-50">Logout</button>
           </form>
         </div>
       </div>

@@ -1,5 +1,54 @@
 @import "tailwindcss";
 
+:root {
+  --ink: #172033;
+  --muted: #64748b;
+  --orange: #f97316;
+  --orange-dark: #c2410c;
+  --green: #0f9f6e;
+  --purple: #6d4aff;
+  --cream: #fffaf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(251, 146, 60, 0.16), transparent 28rem),
+    radial-gradient(circle at 100% 10%, rgba(109, 74, 255, 0.12), transparent 30rem),
+    #f8fafc;
+}
+
+button,
+a,
+input,
+select {
+  transition: all 160ms ease;
+}
+
+::selection {
+  color: white;
+  background: var(--orange);
+}
+
+.food-gradient {
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 46%, #7c3aed 100%);
+}
+
+.food-gradient-soft {
+  background: linear-gradient(135deg, #fff7ed 0%, #fff1f2 52%, #f5f3ff 100%);
+}
+
+.accent-heading {
+  background: linear-gradient(90deg, #c2410c, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @media print {
   @page {
     margin: 12mm;
