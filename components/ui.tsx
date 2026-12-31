@@ -5,7 +5,7 @@ export const inputClass =
   "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100";
 
 export const primaryButton =
-  "rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700";
+  "rounded-md bg-[#e51c46] px-4 py-2 text-sm font-medium text-white shadow-sm shadow-[#e51c46]/20 hover:bg-[#c9143b]";
 
 export const secondaryButton =
   "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100";

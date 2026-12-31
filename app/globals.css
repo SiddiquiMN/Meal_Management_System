@@ -16,10 +16,7 @@
 
 body {
   color: var(--ink);
-  background:
-    radial-gradient(circle at 8% 0%, rgba(251, 146, 60, 0.16), transparent 28rem),
-    radial-gradient(circle at 100% 10%, rgba(109, 74, 255, 0.12), transparent 30rem),
-    #f8fafc;
+  background: #f4f4f5;
 }
 
 button,
@@ -35,7 +32,7 @@ select {
 }
 
 .food-gradient {
-  background: linear-gradient(135deg, #f97316 0%, #ef4444 46%, #7c3aed 100%);
+  background: linear-gradient(135deg, #e51c46 0%, #b5123c 52%, #ff8066 100%);
 }
 
 .food-gradient-soft {
@@ -54,8 +51,18 @@ select {
   box-shadow: 0 8px 18px rgba(15, 159, 138, 0.22);
 }
 
+.endow-brand-card {
+  min-height: 4.8rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 190, 130, 0.8);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #fff8ec, #fff4f3 60%, #ffe6eb);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+}
+
 .accent-heading {
-  background: linear-gradient(90deg, #c2410c, #7c3aed);
+  background: linear-gradient(90deg, #b5123c, #e51c46);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
