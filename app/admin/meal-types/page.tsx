@@ -1,5 +1,5 @@
-import { createMealTypeAction, saveMealTypesAction } from "@/app/actions/admin";
-import { Field, Flash, PageHeader, primaryButton, inputClass } from "@/components/ui";
+import { saveMealTypesAction } from "@/app/actions/admin";
+import { Flash, PageHeader, primaryButton, inputClass } from "@/components/ui";
 import { getMealTypes } from "@/lib/queries";
 
 export default async function MealTypesPage({
@@ -8,15 +8,15 @@ export default async function MealTypesPage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   const sp = await searchParams;
-  const mealTypes = getMealTypes(false);
+  const mealTypes = getMealTypes(true);
 
   return (
     <>
       <PageHeader title="Meals & prices" />
       <Flash ok={sp.ok} err={sp.err} />
       <p className="mb-4 text-sm text-slate-600">
-        Set the price (৳) of each meal. Price changes apply to orders made after the change; old orders keep their price.
-        Turn a meal off to hide it from employees.
+        This office currently serves one meal: <b>Lunch</b>. Set its price here. Price changes apply to new orders; old
+        orders keep their original price.
       </p>
 
       <form action={saveMealTypesAction} className="mb-8 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -54,15 +54,6 @@ export default async function MealTypesPage({
         </div>
       </form>
 
-      <form action={createMealTypeAction} className="max-w-xl space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="font-semibold">Add a new meal</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Meal name" name="name" required maxLength={60} placeholder="e.g. Late Dinner" />
-          <Field label="Price (৳)" name="price" type="number" min={0} step={1} defaultValue={0} />
-          <Field label="Order" name="sort_order" type="number" min={0} defaultValue={mealTypes.length + 1} />
-        </div>
-        <button className={primaryButton}>Add meal</button>
-      </form>
     </>
   );
 }
