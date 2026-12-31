@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useOptimistic, useTransition } from "react";
-import { setDayMealsAction, toggleMealAction } from "@/app/actions/meals";
+import { toggleMealAction } from "@/app/actions/meals";
 import { formatDayDate, taka } from "@/lib/time";
 
 type Day = { index: number; name: string; date: string };
@@ -40,15 +40,6 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
     startTransition(async () => {
       applyOptimistic({ keys: [k], on });
       const res = await toggleMealAction(date, mealTypeId, targetUserId);
-      if (!res.ok) alert(res.error);
-    });
-  }
-
-  function setDay(date: string, on: boolean) {
-    const keys = mealTypes.map((m) => keyOf(date, m.id));
-    startTransition(async () => {
-      applyOptimistic({ keys, on });
-      const res = await setDayMealsAction(date, on, targetUserId);
       if (!res.ok) alert(res.error);
     });
   }
@@ -111,16 +102,6 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
                           {on ? "ON" : "OFF"}
                         </span>
                       </div>
-                      {editable && (
-                        <div className="mt-2 flex gap-1 print:hidden">
-                          <button type="button" disabled={isPending} onClick={() => setDay(day.date, true)} className="rounded border border-emerald-200 px-2 py-0.5 text-xs text-emerald-700 hover:bg-emerald-50 disabled:opacity-50">
-                            All on
-                          </button>
-                          <button type="button" disabled={isPending} onClick={() => setDay(day.date, false)} className="rounded border border-rose-200 px-2 py-0.5 text-xs text-rose-700 hover:bg-rose-50 disabled:opacity-50">
-                            All off
-                          </button>
-                        </div>
-                      )}
                     </td>
                   );
                 })}
