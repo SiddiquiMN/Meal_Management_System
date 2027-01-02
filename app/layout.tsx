@@ -15,7 +15,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en">
       <body className="min-h-screen text-slate-900 antialiased">
         {user && <AppNav user={user} />}
-        <main className="min-h-[calc(100vh-1px)] md:pl-64">
+        <main className="app-main min-h-[calc(100vh-1px)] md:pl-64">
           <div className="mx-auto max-w-7xl p-4 md:p-8">{children}</div>
         </main>
       </body>
