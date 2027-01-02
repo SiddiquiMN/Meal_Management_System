@@ -45,7 +45,7 @@ export function MealGrid({ days, mealTypes, menu, selected, editable, targetUser
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="surface-card overflow-x-auto">
       <table className="w-full min-w-[900px] text-sm">
         <thead className="bg-slate-50 text-left text-slate-600">
           <tr>

@@ -37,6 +37,19 @@ export default async function MealsPage({
 
   return (
     <>
+      <div className="endow-hero mb-7 p-5 text-white md:p-7">
+        <div className="relative z-10 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-rose-300">EndowMeal · Employee workspace</div>
+            <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Plan your lunch week</h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/65">Choose the days you want lunch. Your menu and daily price are always visible before you switch it on.</p>
+          </div>
+          <div className="relative z-10 rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 text-right backdrop-blur-sm">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-white/45">Week total</div>
+            <div className="mt-1 text-2xl font-extrabold">{taka(total)}</div>
+          </div>
+        </div>
+      </div>
       <PageHeader title="My weekly meals">
         <PeriodNav
           basePath="/meals"
@@ -49,7 +62,7 @@ export default async function MealsPage({
 
       <Flash ok={sp.ok} err={sp.err} />
 
-      <div className="mb-5 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
+      <div className="surface-card mb-5 px-4 py-3 text-sm">
         {editable ? (
           <p>
             <span className="font-semibold text-emerald-700">Open.</span> Turn meals on or off before{" "}

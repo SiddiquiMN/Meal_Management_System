@@ -36,6 +36,21 @@ export default async function AdminDashboard({
 
   return (
     <>
+      <div className="endow-hero mb-7 p-5 text-white md:p-7">
+        <div className="relative z-10">
+          <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-rose-300">EndowMeal · Office operations</div>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Keep the office fed, effortlessly.</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">Monitor weekly lunch demand, lock the plan on time, and give the kitchen a clear count every day.</p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 text-right backdrop-blur-sm">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-white/45">This week</div>
+              <div className="mt-1 text-sm font-semibold text-rose-200">{open ? "Open for ordering" : "Ordering closed"}</div>
+            </div>
+          </div>
+        </div>
+      </div>
       <PageHeader title="HR dashboard">
         <PeriodNav
           basePath="/admin"
@@ -55,7 +70,7 @@ export default async function AdminDashboard({
       </div>
 
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="surface-card p-5">
           <h2 className="font-semibold">Week control</h2>
           <p className="mt-1 text-sm text-slate-600">
             Status:{" "}
@@ -80,7 +95,7 @@ export default async function AdminDashboard({
           </form>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="surface-card p-5">
           <h2 className="font-semibold">Not ordered yet ({notOrdered.length})</h2>
           {notOrdered.length === 0 ? (
             <p className="mt-2 text-sm text-slate-500">Everyone has selected meals for this week.</p>

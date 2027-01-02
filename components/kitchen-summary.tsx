@@ -20,7 +20,7 @@ export function KitchenSummary({ days, mealTypes, orders }: Props) {
   const grandTotal = orders.reduce((s, o) => s + o.price, 0);
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <div className="surface-card overflow-x-auto">
       <table className="w-full min-w-[640px] text-sm">
         <thead className="bg-slate-50 text-left text-slate-600">
           <tr>

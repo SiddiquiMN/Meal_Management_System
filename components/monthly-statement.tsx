@@ -28,7 +28,7 @@ export function MonthlyStatement({ employee, periodLabel, orders }: Props) {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm print:border-0 print:p-0 print:shadow-none">
+    <div className="surface-card p-5 print:border-0 print:p-0 print:shadow-none">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Meal Bill · {periodLabel}</h2>
