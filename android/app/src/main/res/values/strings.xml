@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EndowMeal</string>
+    <string name="title_activity_main">EndowMeal</string>
+    <string name="package_name">net.endowtech.endowmeal</string>
+    <string name="custom_url_scheme">net.endowtech.endowmeal</string>
+</resources>

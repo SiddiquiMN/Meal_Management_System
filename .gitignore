@@ -43,3 +43,6 @@ next-env.d.ts
 # Local database and secrets
 /data
 
+# Local Android build artifact
+*.apk
+
